@@ -89,12 +89,6 @@ export default function Hero() {
                   className="absolute -inset-4 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.18)_0%,transparent_70%)] blur-xl animate-pulse-soft pointer-events-none"
                 />
 
-                {/* Subtle offset decorative back-shape */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3 rounded-[38%_62%_52%_48%/42%_40%_60%_58%] border border-blue-500/25 bg-blue-500/5"
-                />
-
                 {/* Main clipped organic shape containing nijam.png */}
                 <div className="relative w-full h-full rounded-[38%_62%_52%_48%/42%_40%_60%_58%] overflow-hidden border-2 border-blue-400/35 bg-[radial-gradient(circle_at_50%_35%,rgba(59,130,246,0.28),rgba(12,18,34,0.96)_76%)] shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
                   <Image
