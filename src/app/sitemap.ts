@@ -10,7 +10,7 @@ import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Replace with your actual live domain URL
-  const baseUrl = 'https://nijamhossen.vercel.app/';
+  const baseUrl = 'https://nijam.mrlegent99.xyz/';
 
   return [
     {

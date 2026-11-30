@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
-import CustomCursor from '@/components/CustomCursor';
-import StarBackground from '@/components/StarBackground';
+import { CVProvider } from '@/components/CVModal';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: 'MD Nijam Hossen (nijam420) | MERN Stack Developer',
-  description: 'Professional portfolio of MD Nijam Hossen (also known as nijam420), a MERN stack developer with 3 years of experience building robust web applications.',
+  metadataBase: new URL('https://nijam.mrlegent99.xyz'),
+  title: 'MD Nijam Hossen | Professional Web Developer (3+ Years Exp.)',
+  description: 'Professional portfolio of MD Nijam Hossen (nijam420), a Full-Stack & MERN Stack Web Developer with 3+ years of experience building scalable, production-grade web applications.',
   keywords: [
     'Nijam', 
     'Hossen', 
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'MD Nijam Hossen | MERN Stack Developer',
     description: 'Professional portfolio of MD Nijam Hossen, a MERN stack developer with 3 years of experience building robust web applications.',
-    url: 'https://nijamhossen.vercel.app',
+    url: 'https://nijam.mrlegent99.xyz',
     siteName: 'MD Nijam Hossen Portfolio',
     images: [
       {
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     google: 'add-your-google-site-verification-code-here', // TODO: Add your Google Search Console verification code
   },
   alternates: {
-    canonical: 'https://nijamhossen.vercel.app',
+    canonical: 'https://nijam.mrlegent99.xyz',
   },
 };
 
@@ -81,10 +81,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={inter.className}>
-        <StarBackground />
-        <CustomCursor />
-        <Navbar />
-        {children}
+        <CVProvider>
+          <Navbar />
+          {children}
+        </CVProvider>
       </body>
     </html>
   );
