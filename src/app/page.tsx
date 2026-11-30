@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="pb-16 md:pb-0">
+    <main className="relative z-10 pb-16 md:pb-0">
       <Hero />
       <About />
       <Skills />

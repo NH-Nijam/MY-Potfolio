@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import { FadeIn } from '@/components/MotionPrimitives';
 
 const ProjectsData = [
   {
@@ -66,7 +67,7 @@ export default function Projects() {
       className="relative overflow-x-hidden scroll-mt-14 md:scroll-mt-16 py-8 md:py-16 border-t border-white/5 bg-[radial-gradient(circle_at_50%_0%,rgba(59,130,246,0.06),transparent_55%)]"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 w-full relative z-10">
-        <div className="flex flex-col items-center mb-5 md:mb-10">
+        <FadeIn className="flex flex-col items-center mb-5 md:mb-10">
           <span className="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-blue-400 mb-1">
             Selected Work
           </span>
@@ -77,15 +78,17 @@ export default function Projects() {
           <p className="md:hidden text-xs text-zinc-400 mt-2">
             Swipe horizontally to browse projects →
           </p>
-        </div>
+        </FadeIn>
 
         {/* Compact Swipe Cards on Mobile, 4-Column Compact Grid inside 1320px Container on Desktop */}
         <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 md:gap-5 pb-3 md:pb-0 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 no-scrollbar">
-          {ProjectsData.map((project) => (
-            <article
+          {ProjectsData.map((project, idx) => (
+            <FadeIn
               key={project.id}
-              className="group w-[74vw] max-w-[275px] shrink-0 snap-center md:w-auto md:max-w-none bg-[#0b1120] border border-white/10 hover:border-blue-400/40 rounded-xl overflow-hidden flex flex-col transition-all duration-200 shadow-[0_10px_28px_rgba(0,0,0,0.35)]"
+              delay={idx * 0.06}
+              className="w-[74vw] max-w-[275px] shrink-0 snap-center md:w-auto md:max-w-none flex"
             >
+              <article className="group w-full bg-[#0b1120] border border-white/10 hover:border-blue-400/40 rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 shadow-[0_10px_28px_rgba(0,0,0,0.35)]">
               {/* Compact Thumbnail */}
               <div className="relative w-full h-36 sm:h-40 overflow-hidden bg-zinc-950 border-b border-white/10">
                 <Image
@@ -143,6 +146,7 @@ export default function Projects() {
                 </div>
               </div>
             </article>
+            </FadeIn>
           ))}
         </div>
       </div>

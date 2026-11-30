@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { Mail, Phone, MapPin, FileText, ArrowUpRight, MessageCircle, Globe } from 'lucide-react';
 import { PreviewCVButton } from '@/components/CVModal';
+import { FadeIn } from '@/components/MotionPrimitives';
 
 const quickLinks = [
   { name: 'Home', href: '#home' },
@@ -13,7 +14,7 @@ const quickLinks = [
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#04070f] pt-8 pb-5 md:pt-12 md:pb-8">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8">
+      <FadeIn className="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-10 pb-6 md:pb-10 border-b border-white/10">
           {/* Brand Logo Only & Summary */}
           <div className="lg:col-span-4 space-y-4">
@@ -193,7 +194,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} MD Nijam Hossen. All rights reserved.</p>
           <p>Professional Web Developer Portfolio • Built with Next.js &amp; TypeScript</p>
         </div>
-      </div>
+      </FadeIn>
     </footer>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { FadeIn, AnimatedSkillBar } from '@/components/MotionPrimitives';
 
 const categories = [
   {
@@ -51,7 +52,7 @@ export default function Skills() {
       className="relative overflow-x-hidden scroll-mt-14 md:scroll-mt-16 py-8 md:py-16 border-t border-white/5 bg-[radial-gradient(circle_at_100%_0%,rgba(59,130,246,0.06),transparent_50%)]"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 w-full relative z-10">
-        <div className="flex flex-col items-center mb-5 md:mb-12">
+        <FadeIn className="flex flex-col items-center mb-5 md:mb-12">
           <span className="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-blue-400 mb-1">
             Core Competencies
           </span>
@@ -59,10 +60,10 @@ export default function Skills() {
             Technical Expertise
           </h2>
           <div className="w-14 md:w-16 h-1 bg-blue-500 rounded-full" />
-        </div>
+        </FadeIn>
 
         {/* Mobile App Segmented Control */}
-        <div className="md:hidden mb-2">
+        <FadeIn delay={0.06} className="md:hidden mb-2">
           <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0c1222] border border-white/10">
             {categories.map((cat) => {
               const selected = cat.id === activeTab;
@@ -83,60 +84,60 @@ export default function Skills() {
             })}
           </div>
 
-          <div className="mt-4 bg-[#0c1222]/90 border border-white/10 rounded-2xl p-5">
+          <div
+            key={activeCategory.id}
+            className="mt-4 bg-[#0c1222]/90 border border-white/10 rounded-2xl p-5"
+          >
             <h3 className="text-base font-bold text-white mb-4 pb-2.5 border-b border-white/10">
               {activeCategory.title}
             </h3>
             <div className="flex flex-col gap-4">
-              {activeCategory.skills.map((skill) => (
+              {activeCategory.skills.map((skill, idx) => (
                 <div key={skill.name} className="flex flex-col gap-1.5">
                   <div className="flex justify-between items-center">
                     <span className="font-medium text-zinc-200 text-sm">{skill.name}</span>
                     <span className="text-blue-400 font-semibold text-xs">{skill.level}%</span>
                   </div>
                   <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-blue-500 rounded-full"
-                      style={{ width: `${skill.level}%` }}
+                    <AnimatedSkillBar
+                      level={skill.level}
+                      delay={idx * 0.05}
+                      animateOnMount={true}
                     />
                   </div>
                 </div>
               ))}
             </div>
           </div>
-        </div>
+        </FadeIn>
 
         {/* Desktop 3-Column Executive Grid */}
         <div className="hidden md:grid md:grid-cols-3 gap-8">
-          {categories.map((category) => (
-            <div
-              key={category.title}
-              className="bg-[#0c1222]/90 border border-white/10 rounded-2xl p-8 transition-colors duration-200 hover:border-blue-500/35"
-            >
-              <h3 className="text-xl font-bold text-white mb-6 pb-3 border-b border-white/10">
-                {category.title}
-              </h3>
-              <div className="flex flex-col gap-5">
-                {category.skills.map((skill) => (
-                  <div key={skill.name} className="flex flex-col gap-2">
-                    <div className="flex justify-between items-center">
-                      <span className="font-medium text-zinc-200 text-base">
-                        {skill.name}
-                      </span>
-                      <span className="text-blue-400 font-semibold text-sm">
-                        {skill.level}%
-                      </span>
+          {categories.map((category, catIdx) => (
+            <FadeIn key={category.title} delay={catIdx * 0.08}>
+              <div className="h-full bg-[#0c1222]/90 border border-white/10 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/35">
+                <h3 className="text-xl font-bold text-white mb-6 pb-3 border-b border-white/10">
+                  {category.title}
+                </h3>
+                <div className="flex flex-col gap-5">
+                  {category.skills.map((skill, idx) => (
+                    <div key={skill.name} className="flex flex-col gap-2">
+                      <div className="flex justify-between items-center">
+                        <span className="font-medium text-zinc-200 text-base">
+                          {skill.name}
+                        </span>
+                        <span className="text-blue-400 font-semibold text-sm">
+                          {skill.level}%
+                        </span>
+                      </div>
+                      <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                        <AnimatedSkillBar level={skill.level} delay={0.1 + idx * 0.05} />
+                      </div>
                     </div>
-                    <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-blue-500 rounded-full"
-                        style={{ width: `${skill.level}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
+            </FadeIn>
           ))}
         </div>
       </div>

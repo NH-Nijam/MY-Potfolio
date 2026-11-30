@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle2, MessageCircle, Globe } from 'lucide-react';
+import { FadeIn } from '@/components/MotionPrimitives';
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -42,7 +43,7 @@ export default function Contact() {
       className="relative overflow-x-hidden scroll-mt-14 md:scroll-mt-16 py-8 md:py-16 border-t border-white/5 bg-[radial-gradient(circle_at_bottom,rgba(59,130,246,0.07),transparent_65%)]"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 w-full relative z-10">
-        <div className="flex flex-col items-center mb-5 md:mb-12">
+        <FadeIn className="flex flex-col items-center mb-5 md:mb-12">
           <span className="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-blue-400 mb-1">
             Contact
           </span>
@@ -50,10 +51,10 @@ export default function Contact() {
             Get In Touch
           </h2>
           <div className="w-14 md:w-16 h-1 bg-blue-500 rounded-full" />
-        </div>
+        </FadeIn>
 
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-5 md:gap-12">
-          <div className="flex flex-col">
+          <FadeIn delay={0.06} className="flex flex-col">
             <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2 md:mb-3">
               Let&apos;s Work Together
             </h3>
@@ -186,9 +187,10 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </div>
+          </FadeIn>
 
-          <div className="bg-[#0c1222]/90 border border-white/10 rounded-2xl p-5 md:p-8 shadow-xl">
+          <FadeIn delay={0.12}>
+            <div className="bg-[#0c1222]/90 border border-white/10 rounded-2xl p-5 md:p-8 shadow-xl">
             <form className="flex flex-col gap-3.5 md:gap-4" onSubmit={handleSubmit}>
               <input
                 type="text"
@@ -247,7 +249,8 @@ export default function Contact() {
                 </p>
               )}
             </form>
-          </div>
+            </div>
+          </FadeIn>
         </div>
       </div>
     </section>

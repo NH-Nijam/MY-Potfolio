@@ -3,17 +3,18 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import { CVProvider } from '@/components/CVModal';
+import AmbientBackground from '@/components/AmbientBackground';
+import { MotionRoot } from '@/components/MotionPrimitives';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://nijam.mrlegent99.xyz'),
   title: 'MD Nijam Hossen | Professional Web Developer (3+ Years Exp.)',
-  description: 'Professional portfolio of MD Nijam Hossen (nijam420), a Full-Stack & MERN Stack Web Developer with 3+ years of experience building scalable, production-grade web applications.',
+  description: 'Professional portfolio of MD Nijam Hossen, a Full-Stack & MERN Stack Web Developer with 3+ years of experience building scalable, production-grade web applications.',
   keywords: [
-    'Nijam', 
-    'Hossen', 
-    'nijam420',
+    'Nijam',
+    'Hossen',
     'MD Nijam Hossen', 
     'Nijam Hossen', 
     'MERN Stack Developer', 
@@ -81,10 +82,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={inter.className}>
-        <CVProvider>
-          <Navbar />
-          {children}
-        </CVProvider>
+        <MotionRoot>
+          <AmbientBackground />
+          <CVProvider>
+            <Navbar />
+            {children}
+          </CVProvider>
+        </MotionRoot>
       </body>
     </html>
   );
