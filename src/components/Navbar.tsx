@@ -51,8 +51,8 @@ export default function Navbar() {
             aria-label="NH Home"
             className="flex items-center cursor-pointer hover:opacity-85 transition-opacity"
           >
-            <div className="relative w-10 h-10 md:w-12 md:h-12 mix-blend-screen shrink-0">
-              <Image src="/logo-transparent.png" alt="NH Logo" fill className="object-contain" />
+            <div className="relative w-10 h-10 md:w-11 md:h-11 shrink-0">
+              <Image src="/logo-transparent.png" alt="NH Logo" fill unoptimized className="object-contain" />
             </div>
           </a>
 

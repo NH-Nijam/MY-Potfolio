@@ -19,8 +19,8 @@ export default function Footer() {
           {/* Brand Logo Only & Summary */}
           <div className="lg:col-span-4 space-y-4">
             <a href="#home" aria-label="NH Home" className="inline-flex items-center cursor-pointer">
-              <div className="relative w-14 h-14 mix-blend-screen shrink-0">
-                <Image src="/logo-transparent.png" alt="NH Logo" fill className="object-contain" />
+              <div className="relative w-14 h-14 shrink-0">
+                <Image src="/logo-transparent.png" alt="NH Logo" fill unoptimized className="object-contain" />
               </div>
             </a>
 

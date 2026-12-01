@@ -13,6 +13,7 @@ const categories = [
       { name: 'Next.js', level: 92 },
       { name: 'TypeScript', level: 88 },
       { name: 'Tailwind CSS', level: 95 },
+      { name: 'Shadcn UI & Ant Design', level: 92 },
       { name: 'Redux Toolkit', level: 85 },
     ],
   },
@@ -23,6 +24,7 @@ const categories = [
     skills: [
       { name: 'Node.js', level: 90 },
       { name: 'Express.js', level: 92 },
+      { name: 'NestJS', level: 88 },
       { name: 'RESTful APIs', level: 95 },
       { name: 'JWT & Role-Based Auth', level: 90 },
       { name: 'GraphQL', level: 78 },
@@ -34,6 +36,7 @@ const categories = [
     title: 'Database & Workflow',
     skills: [
       { name: 'MongoDB & Mongoose', level: 92 },
+      { name: 'Swagger (API Docs)', level: 88 },
       { name: 'Firebase', level: 85 },
       { name: 'Git & GitHub', level: 90 },
       { name: 'Performance & SEO', level: 88 },
