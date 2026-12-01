@@ -40,7 +40,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-x-hidden scroll-mt-14 md:scroll-mt-16 py-8 md:py-16 border-t border-white/5 bg-[radial-gradient(circle_at_bottom,rgba(59,130,246,0.07),transparent_65%)]"
+      className="relative overflow-x-hidden scroll-mt-14 md:scroll-mt-16 py-8 md:py-16"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 w-full relative z-10">
         <FadeIn className="flex flex-col items-center mb-5 md:mb-12">
@@ -66,7 +66,7 @@ export default function Contact() {
             <div className="grid grid-cols-2 gap-3 md:hidden mb-2">
               <a
                 href="mailto:nijamhossen64@gmail.com"
-                className="min-w-0 overflow-hidden flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl bg-[#0c1222]/90 border border-white/10 active:scale-[0.98] cursor-pointer"
+                className="min-w-0 overflow-hidden flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl bg-[#0c1222]/90 active:scale-[0.98] cursor-pointer"
               >
                 <span className="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center">
                   <Mail size={18} />
@@ -77,7 +77,7 @@ export default function Contact() {
 
               <a
                 href="tel:01786469884"
-                className="min-w-0 overflow-hidden flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl bg-[#0c1222]/90 border border-white/10 active:scale-[0.98] cursor-pointer"
+                className="min-w-0 overflow-hidden flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl bg-[#0c1222]/90 active:scale-[0.98] cursor-pointer"
               >
                 <span className="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center">
                   <Phone size={18} />
@@ -90,7 +90,7 @@ export default function Contact() {
                 href="https://wa.me/8801786469884"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-w-0 overflow-hidden flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl bg-[#0c1222]/90 border border-white/10 active:scale-[0.98] cursor-pointer"
+                className="min-w-0 overflow-hidden flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl bg-[#0c1222]/90 active:scale-[0.98] cursor-pointer"
               >
                 <span className="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
                   <MessageCircle size={18} />
@@ -99,7 +99,7 @@ export default function Contact() {
                 <span className="text-[11px] text-zinc-400 truncate">01786469884</span>
               </a>
 
-              <div className="min-w-0 overflow-hidden flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl bg-[#0c1222]/90 border border-white/10">
+              <div className="min-w-0 overflow-hidden flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl bg-[#0c1222]/90">
                 <span className="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center">
                   <MapPin size={18} />
                 </span>
@@ -111,7 +111,7 @@ export default function Contact() {
             {/* Desktop Contact List (>=768px) */}
             <div className="hidden md:flex flex-col gap-5">
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 shrink-0 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center border border-blue-500/20">
+                <div className="w-11 h-11 shrink-0 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center">
                   <Mail size={20} />
                 </div>
                 <div>
@@ -126,7 +126,7 @@ export default function Contact() {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 shrink-0 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center border border-blue-500/20">
+                <div className="w-11 h-11 shrink-0 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center">
                   <Phone size={20} />
                 </div>
                 <div>
@@ -144,7 +144,7 @@ export default function Contact() {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 shrink-0 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center border border-blue-500/20">
+                <div className="w-11 h-11 shrink-0 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center">
                   <MapPin size={20} />
                 </div>
                 <div>
@@ -154,7 +154,7 @@ export default function Contact() {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 shrink-0 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center border border-blue-500/20">
+                <div className="w-11 h-11 shrink-0 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center">
                   <MessageCircle size={20} />
                 </div>
                 <div>
@@ -171,7 +171,7 @@ export default function Contact() {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 shrink-0 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center border border-blue-500/20">
+                <div className="w-11 h-11 shrink-0 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center">
                   <Globe size={20} />
                 </div>
                 <div>
@@ -190,32 +190,32 @@ export default function Contact() {
           </FadeIn>
 
           <FadeIn delay={0.12}>
-            <div className="bg-[#0c1222]/90 border border-white/10 rounded-2xl p-5 md:p-8 shadow-xl">
+            <div className="bg-[#0c1222]/90 rounded-2xl p-5 md:p-8">
             <form className="flex flex-col gap-3.5 md:gap-4" onSubmit={handleSubmit}>
               <input
                 type="text"
                 name="name"
-                className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 md:py-3.5 text-white text-sm md:text-base transition-colors focus:outline-none focus:border-blue-500"
+                className="w-full bg-black/30 rounded-xl px-4 py-3 md:py-3.5 text-white text-sm md:text-base transition-colors focus:outline-none focus:ring-1 focus:ring-blue-500"
                 placeholder="Your Name"
                 required
               />
               <input
                 type="email"
                 name="email"
-                className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 md:py-3.5 text-white text-sm md:text-base transition-colors focus:outline-none focus:border-blue-500"
+                className="w-full bg-black/30 rounded-xl px-4 py-3 md:py-3.5 text-white text-sm md:text-base transition-colors focus:outline-none focus:ring-1 focus:ring-blue-500"
                 placeholder="Your Email"
                 required
               />
               <input
                 type="text"
                 name="subject"
-                className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 md:py-3.5 text-white text-sm md:text-base transition-colors focus:outline-none focus:border-blue-500"
+                className="w-full bg-black/30 rounded-xl px-4 py-3 md:py-3.5 text-white text-sm md:text-base transition-colors focus:outline-none focus:ring-1 focus:ring-blue-500"
                 placeholder="Subject"
                 required
               />
               <textarea
                 name="message"
-                className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 md:py-3.5 text-white text-sm md:text-base transition-colors focus:outline-none focus:border-blue-500 resize-y min-h-[110px] md:min-h-[120px]"
+                className="w-full bg-black/30 rounded-xl px-4 py-3 md:py-3.5 text-white text-sm md:text-base transition-colors focus:outline-none focus:ring-1 focus:ring-blue-500 resize-y min-h-[110px] md:min-h-[120px]"
                 placeholder="Your Message"
                 rows={4}
                 required

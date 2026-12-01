@@ -12,18 +12,24 @@
   --animate-pulse-soft: pulse-soft 7s ease-in-out infinite;
 
   @keyframes ambient-drift {
-    0%, 100% {
+
+    0%,
+    100% {
       transform: translate3d(0, 0, 0) scale(1);
     }
+
     50% {
       transform: translate3d(36px, -28px, 0) scale(1.06);
     }
   }
 
   @keyframes ambient-drift-reverse {
-    0%, 100% {
+
+    0%,
+    100% {
       transform: translate3d(0, 0, 0) scale(1);
     }
+
     50% {
       transform: translate3d(-32px, 26px, 0) scale(1.08);
     }
@@ -33,15 +39,19 @@
     0% {
       background-position: 0px 0px;
     }
+
     100% {
       background-position: 48px 48px;
     }
   }
 
   @keyframes pulse-soft {
-    0%, 100% {
+
+    0%,
+    100% {
       opacity: 0.35;
     }
+
     50% {
       opacity: 0.7;
     }
@@ -55,22 +65,26 @@
     padding: 0;
     -webkit-tap-highlight-color: transparent;
   }
+
   html {
     background-color: var(--color-bg-deep);
     scroll-behavior: smooth;
     scroll-padding-top: 3.75rem;
     overflow-x: clip;
   }
+
   @media (min-width: 768px) {
     html {
       scroll-padding-top: 4.5rem;
     }
   }
+
   body {
     background-color: transparent;
     color: #ededed;
     overflow-x: clip;
   }
+
   a,
   button,
   [role="button"],
@@ -95,17 +109,39 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
 }
 
+.projects-swiper .swiper-pagination {
+  bottom: 0 !important;
+}
+
+.projects-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: rgba(148, 163, 184, 0.35);
+  opacity: 1;
+  transition: all 0.25s ease;
+}
+
+.projects-swiper .swiper-pagination-bullet-active {
+  width: 24px;
+  border-radius: 9999px;
+  background: #3b82f6;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -117,18 +153,22 @@
     size: A4;
     margin: 8mm;
   }
+
   body {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
     background: #ffffff !important;
   }
+
   body * {
     visibility: hidden;
   }
+
   #cv-print-area,
   #cv-print-area * {
     visibility: visible;
   }
+
   #cv-print-area {
     position: absolute;
     left: 0;
@@ -139,6 +179,7 @@
     border: none !important;
     border-radius: 0 !important;
   }
+
   .no-print {
     display: none !important;
   }

@@ -77,7 +77,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openCV}
-              className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 transition-colors cursor-pointer"
+              className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 text-zinc-200 transition-colors cursor-pointer"
             >
               <FileText size={15} className="text-blue-400" />
               <span>Preview CV</span>
@@ -95,7 +95,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openCV}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 active:bg-white/20 border border-white/15 text-white text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 active:bg-white/20 text-white text-xs font-semibold cursor-pointer"
             >
               <FileText size={13} className="text-blue-400" />
               <span>CV</span>
@@ -114,7 +114,7 @@ export default function Navbar() {
       {/* Mobile App Bottom Tab Navigation */}
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#080d1a]/95 backdrop-blur-xl border-t border-white/10 px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgba(0,0,0,0.5)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#080d1a]/95 backdrop-blur-xl px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
       >
         <div className="grid grid-cols-5 items-center gap-1">
           {navLinks.map((link) => {

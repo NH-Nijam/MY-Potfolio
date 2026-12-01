@@ -7,14 +7,14 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-x-clip scroll-mt-14 md:scroll-mt-16 pt-16 pb-7 sm:pt-20 sm:pb-10 md:pt-24 md:pb-14 lg:pt-24 lg:pb-16 bg-[radial-gradient(circle_at_75%_30%,rgba(59,130,246,0.12),transparent_55%),radial-gradient(circle_at_15%_75%,rgba(37,99,235,0.08),transparent_50%)]"
+      className="relative overflow-x-clip scroll-mt-14 md:scroll-mt-16 pt-16 pb-7 sm:pt-20 sm:pb-10 md:pt-24 md:pb-14 lg:pt-24 lg:pb-16"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 md:gap-10 items-center">
           {/* Left Content */}
           <div className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start order-2 lg:order-1">
             <HeroEntrance delay={0}>
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/25 rounded-full text-xs md:text-sm font-medium mb-2.5 sm:mb-3.5 md:mb-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/10 text-blue-400 rounded-full text-xs md:text-sm font-medium mb-2.5 sm:mb-3.5 md:mb-5">
                 <Code2 size={15} />
                 <span>Professional Web Developer • 3+ Years Experience</span>
               </div>
@@ -38,12 +38,12 @@ export default function Hero() {
 
             {/* Key Experience Highlights */}
             <HeroEntrance delay={0.15} className="w-full max-w-[540px]">
-              <div className="grid grid-cols-3 gap-2 sm:gap-6 w-full py-2.5 px-3 sm:py-4 sm:px-6 mb-4 md:mb-6 rounded-2xl bg-[#0c1222]/90 border border-white/10 shadow-lg">
+              <div className="grid grid-cols-3 gap-2 sm:gap-6 w-full py-2.5 px-3 sm:py-4 sm:px-6 mb-4 md:mb-6 rounded-2xl bg-[#0c1222]/90">
                 <div className="text-center lg:text-left">
                   <div className="text-base sm:text-2xl font-bold text-white">3+ Years</div>
                   <div className="text-[11px] sm:text-sm text-zinc-400">Office Exp.</div>
                 </div>
-                <div className="text-center lg:text-left border-x border-white/10 px-1.5 sm:px-5">
+                <div className="text-center lg:text-left px-1.5 sm:px-5">
                   <div className="text-base sm:text-2xl font-bold text-white">MERN</div>
                   <div className="text-[11px] sm:text-sm text-zinc-400">Next.js &amp; Node</div>
                 </div>
@@ -59,18 +59,18 @@ export default function Hero() {
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:flex-row gap-3 w-full sm:w-auto">
                 <a
                   href="#projects"
-                  className="justify-center inline-flex items-center gap-1.5 sm:gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-xl text-xs sm:text-base font-semibold transition-all duration-200 bg-blue-600 hover:bg-blue-500 hover:-translate-y-0.5 active:scale-[0.98] text-white shadow-[0_8px_24px_rgba(37,99,235,0.3)] cursor-pointer"
+                  className="justify-center inline-flex items-center gap-1.5 sm:gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-xl text-xs sm:text-base font-semibold transition-all duration-200 bg-blue-600 hover:bg-blue-500 hover:-translate-y-0.5 active:scale-[0.98] text-white cursor-pointer"
                 >
                   <span>View Projects</span>
                   <ArrowRight size={16} />
                 </a>
-                <PreviewCVButton className="justify-center inline-flex items-center gap-1.5 sm:gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-xl text-xs sm:text-base font-semibold transition-all duration-200 bg-[#0c1222] text-white border border-blue-400/30 hover:bg-blue-500/10 hover:-translate-y-0.5 active:scale-[0.98]">
+                <PreviewCVButton className="justify-center inline-flex items-center gap-1.5 sm:gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-xl text-xs sm:text-base font-semibold transition-all duration-200 bg-[#0c1222] text-white hover:bg-blue-500/15 hover:-translate-y-0.5 active:scale-[0.98]">
                   <FileText size={16} className="text-blue-400" />
                   <span>Preview CV</span>
                 </PreviewCVButton>
                 <a
                   href="#contact"
-                  className="col-span-2 sm:col-span-1 justify-center inline-flex items-center gap-1.5 sm:gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-xl text-xs sm:text-base font-semibold transition-all duration-200 bg-white/5 text-zinc-200 border border-white/15 hover:bg-white/10 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+                  className="col-span-2 sm:col-span-1 justify-center inline-flex items-center gap-1.5 sm:gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-xl text-xs sm:text-base font-semibold transition-all duration-200 bg-white/5 text-zinc-200 hover:bg-white/10 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
                 >
                   <Mail size={16} />
                   <span>Contact Me</span>
@@ -90,7 +90,7 @@ export default function Hero() {
                 />
 
                 {/* Main clipped organic shape containing nijam.png */}
-                <div className="relative w-full h-full rounded-[38%_62%_52%_48%/42%_40%_60%_58%] overflow-hidden border-2 border-blue-400/35 bg-[radial-gradient(circle_at_50%_35%,rgba(59,130,246,0.28),rgba(12,18,34,0.96)_76%)] shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+                <div className="relative w-full h-full rounded-[38%_62%_52%_48%/42%_40%_60%_58%] overflow-hidden bg-[radial-gradient(circle_at_50%_35%,rgba(59,130,246,0.28),rgba(12,18,34,0.96)_76%)]">
                   <Image
                     src="/nijam.png"
                     alt="MD Nijam Hossen - Professional Web Developer"
@@ -102,7 +102,7 @@ export default function Hero() {
                 </div>
 
                 {/* Role badge anchored cleanly */}
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 sm:left-4 sm:translate-x-0 flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 sm:px-4 sm:py-2.5 rounded-xl bg-[#0c1222]/95 border border-white/15 backdrop-blur-md shadow-xl whitespace-nowrap">
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 sm:left-4 sm:translate-x-0 flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 sm:px-4 sm:py-2.5 rounded-xl bg-[#0c1222]/95 backdrop-blur-md whitespace-nowrap">
                   <span className="flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-blue-500/15 text-blue-400">
                     <Briefcase size={14} className="sm:w-4 sm:h-4" />
                   </span>

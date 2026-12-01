@@ -49,7 +49,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative overflow-x-hidden scroll-mt-14 md:scroll-mt-16 py-8 md:py-16 border-t border-white/5 bg-[radial-gradient(circle_at_100%_0%,rgba(59,130,246,0.06),transparent_50%)]"
+      className="relative overflow-x-hidden scroll-mt-14 md:scroll-mt-16 py-8 md:py-16"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 w-full relative z-10">
         <FadeIn className="flex flex-col items-center mb-5 md:mb-12">
@@ -64,7 +64,7 @@ export default function Skills() {
 
         {/* Mobile App Segmented Control */}
         <FadeIn delay={0.06} className="md:hidden mb-2">
-          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0c1222] border border-white/10">
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0c1222]">
             {categories.map((cat) => {
               const selected = cat.id === activeTab;
               return (
@@ -74,7 +74,7 @@ export default function Skills() {
                   onClick={() => setActiveTab(cat.id)}
                   className={`py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-blue-600 text-white shadow-sm'
+                      ? 'bg-blue-600 text-white'
                       : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
@@ -86,9 +86,9 @@ export default function Skills() {
 
           <div
             key={activeCategory.id}
-            className="mt-4 bg-[#0c1222]/90 border border-white/10 rounded-2xl p-5"
+            className="mt-4 bg-[#0c1222]/90 rounded-2xl p-5"
           >
-            <h3 className="text-base font-bold text-white mb-4 pb-2.5 border-b border-white/10">
+            <h3 className="text-base font-bold text-white mb-4 pb-1">
               {activeCategory.title}
             </h3>
             <div className="flex flex-col gap-4">
@@ -115,8 +115,8 @@ export default function Skills() {
         <div className="hidden md:grid md:grid-cols-3 gap-8">
           {categories.map((category, catIdx) => (
             <FadeIn key={category.title} delay={catIdx * 0.08}>
-              <div className="h-full bg-[#0c1222]/90 border border-white/10 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/35">
-                <h3 className="text-xl font-bold text-white mb-6 pb-3 border-b border-white/10">
+              <div className="h-full bg-[#0c1222]/90 hover:bg-[#10182d] rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1">
+                <h3 className="text-xl font-bold text-white mb-6">
                   {category.title}
                 </h3>
                 <div className="flex flex-col gap-5">

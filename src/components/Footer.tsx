@@ -13,9 +13,9 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#04070f] pt-8 pb-5 md:pt-12 md:pb-8">
+    <footer className="border-t border-white/10 bg-gradient-to-b from-transparent via-[#050814]/85 to-[#04070f] pt-10 pb-5 md:pt-14 md:pb-8">
       <FadeIn className="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-10 pb-6 md:pb-10 border-b border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-10 pb-6 md:pb-10">
           {/* Brand Logo Only & Summary */}
           <div className="lg:col-span-4 space-y-4">
             <a href="#home" aria-label="NH Home" className="inline-flex items-center cursor-pointer">
@@ -37,7 +37,7 @@ export default function Footer() {
                 href="https://nhsoft.mrlegent99.xyz/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/5 hover:bg-blue-500/15 border border-white/15 hover:border-blue-500/35 text-zinc-200 hover:text-blue-400 text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/5 hover:bg-blue-500/15 text-zinc-200 hover:text-blue-400 text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Globe size={14} className="text-blue-400" />
                 <span>My Business</span>
@@ -117,7 +117,7 @@ export default function Footer() {
                 href="https://www.facebook.com/Nijam237112/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-blue-600/20 border border-white/10 hover:border-blue-500/40 text-zinc-200 hover:text-blue-400 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-blue-600/20 text-zinc-200 hover:text-blue-400 transition-colors cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2">
                   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0" aria-hidden="true">
@@ -132,7 +132,7 @@ export default function Footer() {
                 href="https://www.linkedin.com/in/md-nijam-hossen-789081264/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-zinc-200 hover:text-sky-400 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-sky-500/20 text-zinc-200 hover:text-sky-400 transition-colors cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2">
                   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0" aria-hidden="true">
@@ -147,7 +147,7 @@ export default function Footer() {
                 href="https://www.instagram.com/nijamrider420/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-pink-500/20 border border-white/10 hover:border-pink-400/40 text-zinc-200 hover:text-pink-400 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-pink-500/20 text-zinc-200 hover:text-pink-400 transition-colors cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2">
                   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0" aria-hidden="true">
@@ -162,7 +162,7 @@ export default function Footer() {
                 href="https://github.com/NH-Nijam"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-blue-500/15 border border-white/10 hover:border-blue-500/30 text-zinc-200 hover:text-blue-400 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-blue-500/15 text-zinc-200 hover:text-blue-400 transition-colors cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2">
                   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0" aria-hidden="true">
@@ -177,7 +177,7 @@ export default function Footer() {
                 href="https://wa.me/8801786469884"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="col-span-2 inline-flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-500/30 text-zinc-200 hover:text-emerald-400 transition-colors cursor-pointer"
+                className="col-span-2 inline-flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/15 text-zinc-200 hover:text-emerald-400 transition-colors cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2">
                   <MessageCircle size={15} className="shrink-0" />
@@ -190,9 +190,18 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 text-center sm:text-left">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400 text-center sm:text-left">
           <p>© {new Date().getFullYear()} MD Nijam Hossen. All rights reserved.</p>
-          <p>Professional Web Developer Portfolio • Built with Next.js &amp; TypeScript</p>
+          <a
+            href="https://nhsoft.mrlegent99.xyz/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600/15 hover:bg-blue-600 text-blue-300 hover:text-white font-semibold transition-colors cursor-pointer"
+          >
+            <Globe size={13} />
+            <span>Visit Business Site (NH Soft)</span>
+            <ArrowUpRight size={13} />
+          </a>
         </div>
       </FadeIn>
     </footer>
