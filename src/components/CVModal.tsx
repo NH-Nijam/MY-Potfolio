@@ -79,6 +79,40 @@ const experienceHighlights = [
   'Delivered responsive, accessible, SEO-ready interfaces with React.js, Next.js, TypeScript, Tailwind CSS, Shadcn UI, and Ant Design.',
 ];
 
+type CVRoleKey = 'web' | 'frontend' | 'mern';
+
+const cvRoleOptions: Record<
+  CVRoleKey,
+  {
+    label: string;
+    title: string;
+    fileSlug: string;
+    summary: string;
+  }
+> = {
+  web: {
+    label: 'Web Developer',
+    title: 'Web Developer',
+    fileSlug: 'MD_Nijam_Hossen_Web_Developer_CV',
+    summary:
+      'Web Developer with over 3 years of professional office experience building responsive, business-ready web applications. Skilled in React.js, Next.js, JavaScript (ES6+), TypeScript, Tailwind CSS, Shadcn UI, Ant Design, and REST API integration. Experienced in reusable component architecture, multi-panel SaaS UI implementation, and frontend debugging, with backend expertise in Node.js, Express.js, NestJS, Swagger, and MongoDB.',
+  },
+  frontend: {
+    label: 'Frontend Developer',
+    title: 'Frontend Developer',
+    fileSlug: 'MD_Nijam_Hossen_Frontend_Developer_CV',
+    summary:
+      'Frontend Developer with over 3 years of professional office experience crafting responsive, high-performance web applications. Skilled in React.js, Next.js, JavaScript (ES6+), TypeScript, Tailwind CSS, Shadcn UI, Ant Design, and REST API integration. Experienced in reusable component architecture, multi-panel SaaS UI systems, and frontend optimization, alongside working knowledge of Node.js, Express.js, NestJS, Swagger, and MongoDB.',
+  },
+  mern: {
+    label: 'MERN Developer',
+    title: 'MERN Developer',
+    fileSlug: 'MD_Nijam_Hossen_MERN_Developer_CV',
+    summary:
+      'MERN Developer with over 3 years of professional office experience building end-to-end, scalable full-stack web applications. Skilled in MongoDB, Express.js, React.js, Next.js, Node.js, NestJS, TypeScript, Tailwind CSS, Shadcn UI, and Ant Design. Experienced in multi-panel SaaS architecture, secure REST APIs with JWT & RBAC, Swagger documentation, and modern responsive frontend delivery.',
+  },
+};
+
 const cvProjects = [
   {
     title: 'Shopstick',
@@ -143,7 +177,9 @@ function SectionHeading({ title }: { title: string }) {
 
 export function CVProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedRole, setSelectedRole] = useState<CVRoleKey>('web');
 
+  const activeRole = cvRoleOptions[selectedRole];
   const openCV = () => setIsOpen(true);
   const closeCV = () => setIsOpen(false);
 
@@ -166,7 +202,7 @@ export function CVProvider({ children }: { children: ReactNode }) {
 
   const handlePrintOrPDF = () => {
     const previousTitle = document.title;
-    document.title = 'MD_Nijam_Hossen_CV';
+    document.title = activeRole.fileSlug;
 
     const restoreTitle = () => {
       document.title = previousTitle;
@@ -197,55 +233,81 @@ export function CVProvider({ children }: { children: ReactNode }) {
           >
           {/* Sticky Top Action Bar */}
           <div
-            className="no-print sticky top-0 z-20 w-full max-w-[820px] mx-auto mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-[#0b1120]/95 backdrop-blur-md border border-white/10"
+            className="no-print sticky top-0 z-20 w-full max-w-[820px] mx-auto mb-3 sm:mb-4 flex flex-col gap-2.5 px-3.5 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-[#0b1120]/95 backdrop-blur-md border border-white/10"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="relative w-8 h-8 shrink-0">
-                <Image
-                  src="/logo-transparent.png"
-                  alt="NH Logo"
-                  fill
-                  unoptimized
-                  className="object-contain"
-                />
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="relative w-8 h-8 shrink-0">
+                  <Image
+                    src="/logo-transparent.png"
+                    alt="NH Logo"
+                    fill
+                    unoptimized
+                    className="object-contain"
+                  />
+                </div>
+                <div className="h-5 w-px bg-white/15 hidden sm:block shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-xs sm:text-sm font-bold text-white truncate">
+                    MD Nijam Hossen — 1-Page Executive CV
+                  </p>
+                  <p className="text-[11px] text-slate-400 truncate">
+                    Print &amp; Save as PDF match the exact 1-page A4 layout
+                  </p>
+                </div>
               </div>
-              <div className="h-5 w-px bg-white/15 hidden sm:block shrink-0" />
-              <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-white truncate">
-                  MD Nijam Hossen — 1-Page Executive CV
-                </p>
-                <p className="text-[11px] text-slate-400 truncate">
-                  Print &amp; Save as PDF match the exact 1-page A4 layout
-                </p>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handlePrintOrPDF}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <Printer size={14} />
+                  <span>Print</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handlePrintOrPDF}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <Download size={14} />
+                  <span>Download PDF</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={closeCV}
+                  aria-label="Close CV preview"
+                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 transition-colors cursor-pointer"
+                >
+                  <X size={17} />
+                </button>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={handlePrintOrPDF}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-              >
-                <Printer size={14} />
-                <span>Print</span>
-              </button>
-              <button
-                type="button"
-                onClick={handlePrintOrPDF}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-              >
-                <Download size={14} />
-                <span>Download PDF</span>
-              </button>
-              <button
-                type="button"
-                onClick={closeCV}
-                aria-label="Close CV preview"
-                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 transition-colors cursor-pointer"
-              >
-                <X size={17} />
-              </button>
+            {/* 3 Role Options Switcher */}
+            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/10">
+              <span className="text-[11px] font-medium text-slate-400 mr-1">
+                CV Role:
+              </span>
+              {(Object.keys(cvRoleOptions) as CVRoleKey[]).map((key) => {
+                const isActive = selectedRole === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setSelectedRole(key)}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-white/5 hover:bg-white/10 text-slate-300'
+                    }`}
+                  >
+                    {cvRoleOptions[key].label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -263,7 +325,7 @@ export function CVProvider({ children }: { children: ReactNode }) {
                     MD Nijam Hossen
                   </h1>
                   <p className="text-xs sm:text-[13.5px] font-bold text-slate-700 mt-0.5 tracking-wide uppercase">
-                    MERN || Frontend Developer
+                    {activeRole.title}
                   </p>
 
                   {/* Contact Info Row */}
@@ -479,12 +541,7 @@ export function CVProvider({ children }: { children: ReactNode }) {
                   <section>
                     <SectionHeading title="Summary" />
                     <p className="border-l-2 border-slate-700 pl-3 text-[11px] sm:text-[11.5px] text-slate-700 leading-[1.55]">
-                      Frontend &amp; MERN Stack Developer with over 3 years of professional office
-                      experience building responsive, business-ready web applications. Skilled in
-                      React.js, Next.js, JavaScript (ES6+), TypeScript, Tailwind CSS, Shadcn UI,
-                      Ant Design, and REST API integration. Experienced in reusable component
-                      architecture, multi-panel SaaS UI implementation, and frontend debugging, with
-                      backend expertise in Node.js, Express.js, NestJS, Swagger, and MongoDB.
+                      {activeRole.summary}
                     </p>
                   </section>
 
@@ -494,7 +551,7 @@ export function CVProvider({ children }: { children: ReactNode }) {
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                         <h3 className="text-[12px] font-bold text-slate-900">
-                          MERN || Frontend Developer
+                          {activeRole.title}
                         </h3>
                         <span className="text-[10px] font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
                           3+ Years Office &amp; Industry Experience
