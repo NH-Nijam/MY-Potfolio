@@ -3,7 +3,23 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
-import { X, Printer, Download, ExternalLink } from 'lucide-react';
+import {
+  X,
+  Printer,
+  Download,
+  ExternalLink,
+  Sparkles,
+  CheckCircle2,
+  AlertCircle,
+  RotateCcw,
+} from 'lucide-react';
+import {
+  generateTailoredCV,
+  VERIFIED_PROJECTS,
+  type TailoredRole,
+  type TailoredCVResult,
+} from '@/lib/cvTailorEngine';
+import { downloadTailoredCVAsPDF } from '@/lib/cvPdfGenerator';
 
 interface CVContextValue {
   isOpen: boolean;
@@ -36,10 +52,17 @@ export function PreviewCVButton({
   );
 }
 
-type CVVariantKey = 'frontend' | 'fullstack';
+interface GeneratedCVEntry {
+  id: string;
+  label: string;
+  jobText: string;
+  data: TailoredCVResult;
+}
 
-const cvVariants: Record<
-  CVVariantKey,
+const defaultProjects = VERIFIED_PROJECTS.filter((p) => p.id !== 'gymstick-pro');
+
+const presetCVs: Record<
+  'frontend' | 'fullstack',
   {
     label: string;
     headline: string;
@@ -119,44 +142,6 @@ const cvVariants: Record<
   },
 };
 
-const cvProjects = [
-  {
-    title: 'Shopstick – POS & E-commerce SaaS Platform',
-    description:
-      'Multi-module SaaS platform covering HRM, SMS Marketing, Sales Representative workflows, and e-commerce operations.',
-    stack: 'Next.js, Tailwind CSS, Express.js, MongoDB',
-    link: 'https://shopstick.com.bd/',
-  },
-  {
-    title: 'Gymstick – Gym & SaaS Management Platform',
-    description:
-      'Multi-panel fitness SaaS platform with member portals, trainer scheduling dashboards, and administrative controls.',
-    stack: 'React.js, Next.js, Tailwind CSS, Ant Design, Framer Motion',
-    link: 'https://nextjs.gymstick.appstick.com.bd/',
-  },
-  {
-    title: 'Lawstick – Legal Management Platform',
-    description:
-      'Role-based legal practice suite connecting client appointments, attorney case portals, and admin workflows.',
-    stack: 'Next.js, Tailwind CSS, Ant Design, Node.js, Express.js, MongoDB',
-    link: 'https://lawfirm.appstick.com.bd/',
-  },
-  {
-    title: 'Gostick – Vehicle Rental Platform',
-    description:
-      'Multi-role rental platform uniting customer bookings, vendor fleet management, and administrative oversight.',
-    stack: 'Next.js, Tailwind CSS, Express.js, MongoDB',
-    link: 'https://gostick.appstick.com.bd/',
-  },
-  {
-    title: 'Roofstick – Real Estate Management Platform',
-    description:
-      'Full-stack real estate platform built for property listings, client inquiries, and operational dashboards.',
-    stack: 'Next.js, Tailwind CSS, Ant Design, Node.js, Express.js, MongoDB',
-    link: 'https://roofstick.appstick.com.bd/',
-  },
-];
-
 function SectionHeading({ title }: { title: string }) {
   return (
     <h2 className="text-[13.5px] font-extrabold text-[#0f2744] uppercase tracking-[0.07em] border-b border-slate-300 pb-[3px] mb-[6px]">
@@ -167,9 +152,12 @@ function SectionHeading({ title }: { title: string }) {
 
 export function CVProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [variant, setVariant] = useState<CVVariantKey>('frontend');
+  const [selectedId, setSelectedId] = useState<string>('frontend');
+  const [showGenerator, setShowGenerator] = useState(false);
+  const [jobText, setJobText] = useState('');
+  const [roleOverride, setRoleOverride] = useState<'auto' | TailoredRole>('auto');
+  const [generatedCVs, setGeneratedCVs] = useState<GeneratedCVEntry[]>([]);
 
-  const activeCV = cvVariants[variant];
   const openCV = () => setIsOpen(true);
   const closeCV = () => setIsOpen(false);
 
@@ -190,9 +178,35 @@ export function CVProvider({ children }: { children: ReactNode }) {
     };
   }, [isOpen]);
 
+  const activeGenerated = generatedCVs.find((item) => item.id === selectedId) ?? null;
+
+  const activeData = activeGenerated
+    ? {
+        headline: activeGenerated.data.headline,
+        summary: activeGenerated.data.summary,
+        skills: activeGenerated.data.skills,
+        roleTitle: activeGenerated.data.roleTitle,
+        bullets: activeGenerated.data.bullets,
+        projects: activeGenerated.data.projects,
+        fileBase: activeGenerated.data.fileSlug,
+        staticPdfPath: '',
+        isGenerated: true,
+      }
+    : {
+        ...(selectedId === 'fullstack' ? presetCVs.fullstack : presetCVs.frontend),
+        projects: defaultProjects,
+        fileBase: (selectedId === 'fullstack'
+          ? presetCVs.fullstack
+          : presetCVs.frontend
+        ).fileName.replace(/\.pdf$/i, ''),
+        staticPdfPath: (selectedId === 'fullstack' ? presetCVs.fullstack : presetCVs.frontend)
+          .pdfPath,
+        isGenerated: false,
+      };
+
   const handlePrint = () => {
     const previousTitle = document.title;
-    document.title = activeCV.fileName.replace(/\.pdf$/i, '');
+    document.title = activeData.fileBase;
 
     const restoreTitle = () => {
       document.title = previousTitle;
@@ -204,6 +218,49 @@ export function CVProvider({ children }: { children: ReactNode }) {
     setTimeout(() => {
       document.title = previousTitle;
     }, 1000);
+  };
+
+  const handleGenerateFromJD = () => {
+    if (!jobText.trim()) return;
+    const result = generateTailoredCV(
+      jobText,
+      roleOverride === 'auto' ? undefined : roleOverride
+    );
+    const shortTitle =
+      result.headline === 'Full-Stack Developer'
+        ? 'Full-Stack'
+        : result.headline === 'Frontend Developer'
+          ? 'Frontend'
+          : 'Combined';
+    const nextNumber = generatedCVs.length + 1;
+    const newId = `generated-${Date.now()}`;
+    const entry: GeneratedCVEntry = {
+      id: newId,
+      label: `Generated #${nextNumber} (${shortTitle})`,
+      jobText: jobText.trim(),
+      data: result,
+    };
+
+    setGeneratedCVs((prev) => [...prev, entry]);
+    setSelectedId(newId);
+    setShowGenerator(false);
+  };
+
+  const handleRemoveGenerated = (idToRemove: string) => {
+    setGeneratedCVs((prev) => prev.filter((item) => item.id !== idToRemove));
+    if (selectedId === idToRemove) {
+      setSelectedId('frontend');
+    }
+  };
+
+  const handleResetJD = () => {
+    setJobText('');
+    setRoleOverride('auto');
+  };
+
+  const handleDownloadGeneratedPDF = () => {
+    if (!activeGenerated) return;
+    downloadTailoredCVAsPDF(activeGenerated.data);
   };
 
   return (
@@ -240,10 +297,10 @@ export function CVProvider({ children }: { children: ReactNode }) {
                   <div className="h-5 w-px bg-white/15 hidden sm:block shrink-0" />
                   <div className="min-w-0">
                     <p className="text-xs sm:text-sm font-bold text-white truncate">
-                      MD Nijam Hossen — {activeCV.headline} CV
+                      MD Nijam Hossen — {activeData.headline} CV
                     </p>
                     <p className="text-[11px] text-slate-400 truncate">
-                      1-Page ATS Resume • Ready to Print or Download PDF
+                      1-Page ATS Resume • Print, Download PDF, or Tailor to Any Job Requirement
                     </p>
                   </div>
                 </div>
@@ -257,14 +314,27 @@ export function CVProvider({ children }: { children: ReactNode }) {
                     <Printer size={14} />
                     <span>Print</span>
                   </button>
-                  <a
-                    href={activeCV.pdfPath}
-                    download={activeCV.fileName}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-                  >
-                    <Download size={14} />
-                    <span>Download PDF</span>
-                  </a>
+
+                  {activeData.isGenerated ? (
+                    <button
+                      type="button"
+                      onClick={handleDownloadGeneratedPDF}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      <Download size={14} />
+                      <span>Download PDF</span>
+                    </button>
+                  ) : (
+                    <a
+                      href={activeData.staticPdfPath}
+                      download={`${activeData.fileBase}.pdf`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      <Download size={14} />
+                      <span>Download PDF</span>
+                    </a>
+                  )}
+
                   <button
                     type="button"
                     onClick={closeCV}
@@ -276,28 +346,197 @@ export function CVProvider({ children }: { children: ReactNode }) {
                 </div>
               </div>
 
-              {/* 2 Separate CVs Selector */}
+              {/* CV Selector: 2 Presets + Separate Generated CV Options + Generator Toggle */}
               <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
                 <span className="text-[11px] font-medium text-slate-400">Select CV:</span>
-                {(Object.keys(cvVariants) as CVVariantKey[]).map((key) => {
-                  const isActive = variant === key;
+                {(['frontend', 'fullstack'] as const).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => {
+                      setSelectedId(key);
+                      setShowGenerator(false);
+                    }}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      selectedId === key
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-white/5 hover:bg-white/10 text-slate-300'
+                    }`}
+                  >
+                    {presetCVs[key].label}
+                  </button>
+                ))}
+
+                {/* Separate option pill(s) for each generated CV */}
+                {generatedCVs.map((entry) => {
+                  const isActive = selectedId === entry.id;
                   return (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => setVariant(key)}
-                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    <div
+                      key={entry.id}
+                      className={`inline-flex items-center rounded-lg overflow-hidden transition-colors ${
                         isActive
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-white/5 hover:bg-white/10 text-slate-300'
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300'
                       }`}
                     >
-                      {cvVariants[key].label}
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedId(entry.id);
+                          setShowGenerator(false);
+                        }}
+                        className="inline-flex items-center gap-1.5 pl-3 pr-2 py-1 text-xs font-semibold cursor-pointer"
+                      >
+                        <Sparkles size={12} />
+                        <span>{entry.label}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveGenerated(entry.id)}
+                        aria-label={`Remove ${entry.label}`}
+                        className="px-1.5 py-1 hover:bg-black/20 transition-colors cursor-pointer"
+                      >
+                        <X size={12} />
+                      </button>
+                    </div>
                   );
                 })}
+
+                <button
+                  type="button"
+                  onClick={() => setShowGenerator((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                    showGenerator
+                      ? 'bg-white/15 border-white/25 text-white'
+                      : 'bg-transparent border-emerald-500/40 hover:bg-emerald-500/10 text-emerald-300'
+                  }`}
+                >
+                  <Sparkles size={13} />
+                  <span>{showGenerator ? 'Hide Generator' : '+ Generate from Job Post'}</span>
+                </button>
               </div>
             </div>
+
+            {/* Active Generated CV ATS Info Strip (compact badge row above CV, hidden on Print) */}
+            {activeGenerated && !showGenerator && (
+              <div
+                className="no-print w-full max-w-[820px] mx-auto mb-3 rounded-xl bg-[#0b1120]/95 border border-emerald-500/30 px-4 py-2.5 space-y-1.5 text-xs"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">
+                      <CheckCircle2 size={12} />
+                      <span>
+                        {activeGenerated.label} — ATS Match: {activeGenerated.data.matchPercent}%
+                      </span>
+                    </span>
+                    {activeGenerated.data.matchedKeywords.length > 0 && (
+                      <span className="text-slate-300">
+                        Prioritized:{' '}
+                        <strong className="text-white">
+                          {activeGenerated.data.matchedKeywords.join(', ')}
+                        </strong>
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setJobText(activeGenerated.jobText);
+                      setShowGenerator(true);
+                    }}
+                    className="text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 underline underline-offset-2 cursor-pointer"
+                  >
+                    Generate Another / Edit
+                  </button>
+                </div>
+
+                {activeGenerated.data.unmatchedSuggestions.length > 0 && (
+                  <p className="flex items-start gap-1.5 text-[11px] text-amber-300/90">
+                    <AlertCircle size={13} className="shrink-0 mt-0.5" />
+                    <span>
+                      In job post but omitted to stay 100% factual:{' '}
+                      <strong>{activeGenerated.data.unmatchedSuggestions.join(', ')}</strong>
+                    </span>
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Job Requirement Input Panel (toggles open cleanly without cluttering generated option view) */}
+            {showGenerator && (
+              <div
+                className="no-print w-full max-w-[820px] mx-auto mb-4 rounded-xl bg-[#0b1120] border border-emerald-500/30 p-4 sm:p-5 space-y-3"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div>
+                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <Sparkles size={15} className="text-emerald-400" />
+                    <span>Paste Job Requirement to Generate a Separate Tailored CV Option</span>
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    Generated CVs appear as separate options above alongside Frontend Developer and
+                    Full-Stack Developer.
+                  </p>
+                </div>
+
+                <textarea
+                  value={jobText}
+                  onChange={(e) => setJobText(e.target.value)}
+                  rows={4}
+                  placeholder="Paste the job requirement / job description here (e.g. React.js, Next.js, TypeScript, Tailwind CSS, Ant Design, REST API, NestJS, MongoDB, SaaS Dashboard)..."
+                  className="w-full rounded-lg bg-[#060913] border border-white/15 focus:border-emerald-500/60 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 resize-y"
+                />
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] text-slate-400 mr-1">Target Headline:</span>
+                    {(
+                      [
+                        'auto',
+                        'Frontend Developer',
+                        'Full-Stack Developer',
+                        'Frontend Developer | Full-Stack Developer',
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => setRoleOverride(opt)}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+                          roleOverride === opt
+                            ? 'bg-emerald-600/90 text-white'
+                            : 'bg-white/5 hover:bg-white/10 text-slate-300'
+                        }`}
+                      >
+                        {opt === 'auto' ? 'Auto Detect' : opt}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleResetJD}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <RotateCcw size={13} />
+                      <span>Clear</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleGenerateFromJD}
+                      disabled={!jobText.trim()}
+                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <Sparkles size={13} />
+                      <span>Generate Tailored CV</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* 1-Page A4 ATS Resume Document */}
             <div
@@ -311,7 +550,7 @@ export function CVProvider({ children }: { children: ReactNode }) {
                   MD Nijam Hossen
                 </h1>
                 <p className="text-[14.5px] sm:text-[15px] font-bold text-[#1e3a5f] mt-0.5">
-                  {activeCV.headline}
+                  {activeData.headline}
                 </p>
 
                 <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-slate-700">
@@ -374,14 +613,14 @@ export function CVProvider({ children }: { children: ReactNode }) {
               {/* Professional Summary */}
               <section>
                 <SectionHeading title="Professional Summary" />
-                <p className="text-[12.5px] text-slate-700 leading-[1.48]">{activeCV.summary}</p>
+                <p className="text-[12.5px] text-slate-700 leading-[1.48]">{activeData.summary}</p>
               </section>
 
               {/* Technical Skills */}
               <section>
                 <SectionHeading title="Technical Skills" />
                 <div className="space-y-1 text-[12.5px] text-slate-700">
-                  {activeCV.skills.map((skill) => (
+                  {activeData.skills.map((skill) => (
                     <p key={skill.group} className="leading-[1.42]">
                       <span className="font-bold text-[#0f2744]">{skill.group}:</span>{' '}
                       {skill.items}
@@ -394,7 +633,9 @@ export function CVProvider({ children }: { children: ReactNode }) {
               <section>
                 <SectionHeading title="Professional Experience" />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-[13.8px] font-bold text-slate-900">{activeCV.roleTitle}</h3>
+                  <h3 className="text-[13.8px] font-bold text-slate-900">
+                    {activeData.roleTitle}
+                  </h3>
                   <span className="text-[12px] font-semibold text-slate-600">
                     January 2024 – Present
                   </span>
@@ -403,7 +644,7 @@ export function CVProvider({ children }: { children: ReactNode }) {
                   AppStick Limited — Khulna, Bangladesh
                 </p>
                 <ul className="list-disc pl-4 space-y-1 text-[12.3px] text-slate-700 leading-[1.42]">
-                  {activeCV.bullets.map((bullet) => (
+                  {activeData.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
@@ -413,9 +654,9 @@ export function CVProvider({ children }: { children: ReactNode }) {
               <section>
                 <SectionHeading title="Professional Projects" />
                 <div className="cv-projects-list flex flex-col gap-2">
-                  {cvProjects.map((project) => (
+                  {activeData.projects.map((project) => (
                     <div
-                      key={project.title}
+                      key={project.id}
                       className="cv-project-item pb-1.5 border-b border-slate-100 last:pb-0 last:border-b-0"
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
